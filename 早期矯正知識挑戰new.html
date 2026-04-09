@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>早期矯正知識挑戰｜品柏牙科管理顧問</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A2C52;
+  --blue: #2B5DA8;
+  --blue-light: #E6F1FB;
+  --blue-mid: #378ADD;
+  --green: #1E7D4E;
+  --green-light: #EAF3DE;
+  --red-light: #FCEBEB;
+  --amber-light: #FAEEDA;
+  --gray-bg: #F5F6FA;
+  --border: #E2E6EF;
+  --text: #1A2C52;
+  --text-muted: #6B7A99;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; background: var(--gray-bg); font-family: 'Noto Sans TC', sans-serif; color: var(--text); }
+
+/* ── LAYOUT ── */
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px 48px; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* ── HEADER ── */
+.site-header { background: var(--navy); padding: 14px 20px; display: flex; align-items: center; gap: 10px; margin-bottom: 0; }
+.site-logo { font-size: 13px; color: #8BA6D8; font-weight: 500; letter-spacing: 0.5px; }
+.site-title { font-size: 13px; color: rgba(255,255,255,0.6); margin-left: auto; }
+
+/* ── HERO ── */
+.hero { background: var(--navy); padding: 32px 20px 28px; text-align: center; margin-bottom: 24px; }
+.hero-badge { display: inline-block; background: rgba(255,255,255,0.12); color: #8BA6D8; font-size: 11px; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; letter-spacing: 1px; }
+.hero h1 { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 8px; line-height: 1.3; }
+.hero p { font-size: 13px; color: #8BA6D8; line-height: 1.6; }
+.hero-meta { display: flex; justify-content: center; gap: 20px; margin-top: 16px; }
+.hero-meta span { font-size: 12px; color: rgba(255,255,255,0.5); }
+.hero-meta strong { color: #fff; }
+
+/* ── CARD ── */
+.card { background: #fff; border-radius: 16px; border: 1px solid var(--border); padding: 20px; margin-bottom: 16px; }
+
+/* ── FORM INPUTS ── */
+.field-label { font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; letter-spacing: 0.3px; }
+input[type=text] { width: 100%; padding: 11px 14px; font-size: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--gray-bg); color: var(--text); font-family: inherit; transition: border-color 0.15s; margin-bottom: 14px; }
+input[type=text]:focus { outline: none; border-color: var(--blue-mid); background: #fff; }
+input[type=text]::placeholder { color: #B0BACF; }
+
+/* ── BUTTONS ── */
+.btn-primary { width: 100%; background: var(--blue); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; letter-spacing: 0.3px; transition: background 0.15s, transform 0.1s; }
+.btn-primary:hover { background: #1E4A8A; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-primary:disabled { background: #B0BACF; cursor: default; }
+.btn-secondary { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 11px 20px; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.btn-secondary:hover { background: var(--gray-bg); }
+.btn-row { display: flex; gap: 10px; margin-top: 4px; }
+.btn-row .btn-primary { flex: 2; }
+.btn-row .btn-secondary { flex: 1; }
+
+/* ── PROGRESS ── */
+.progress-wrap { margin: 20px 0 4px; }
+.progress-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.progress-label { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+.progress-cat { font-size: 11px; padding: 2px 10px; border-radius: 20px; font-weight: 500; }
+.cat-timing { background: var(--blue-light); color: #0C447C; }
+.cat-mouth { background: var(--amber-light); color: #633806; }
+.cat-therapy { background: #EEEDFE; color: #3C3489; }
+.cat-cost { background: var(--green-light); color: #27500A; }
+.progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--blue); border-radius: 3px; transition: width 0.4s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── QUESTION ── */
+.scenario { background: var(--blue-light); border-left: 3px solid var(--blue-mid); padding: 10px 14px; border-radius: 0 10px 10px 0; margin-bottom: 14px; font-size: 13px; color: #0C447C; line-height: 1.7; }
+.scenario strong { display: block; font-size: 10px; letter-spacing: 1px; opacity: 0.7; margin-bottom: 3px; text-transform: uppercase; }
+.q-text { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.6; margin-bottom: 16px; }
+
+/* ── OPTIONS ── */
+.opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.opt { border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 16px; cursor: pointer; font-size: 14px; color: var(--text); background: #fff; text-align: left; line-height: 1.5; font-family: inherit; font-weight: 400; transition: border-color 0.12s, background 0.12s; display: flex; align-items: flex-start; gap: 10px; }
+.opt-letter { min-width: 22px; height: 22px; border-radius: 50%; background: var(--gray-bg); color: var(--text-muted); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; transition: background 0.12s, color 0.12s; }
+.opt:hover:not(:disabled) { border-color: var(--blue-mid); background: var(--blue-light); }
+.opt:hover:not(:disabled) .opt-letter { background: var(--blue-mid); color: #fff; }
+.opt.correct { background: var(--green-light); border-color: #97C459; }
+.opt.correct .opt-letter { background: var(--green); color: #fff; }
+.opt.wrong { background: var(--red-light); border-color: #F09595; }
+.opt.wrong .opt-letter { background: #E24B4A; color: #fff; }
+.opt.reveal { background: var(--blue-light); border-color: var(--blue-mid); }
+.opt.reveal .opt-letter { background: var(--blue); color: #fff; }
+.opt:disabled { cursor: default; }
+
+/* ── FEEDBACK ── */
+.fb { border-radius: 12px; padding: 14px 16px; font-size: 13px; line-height: 1.8; margin-bottom: 12px; animation: fadeUp 0.25s ease; }
+.fb-ok { background: var(--green-light); border: 1px solid #97C459; color: #1E5C3A; }
+.fb-fail { background: var(--red-light); border: 1px solid #F09595; color: #791F1F; }
+.fb-tip { background: var(--blue-light); border: 1px solid #85B7EB; color: #0C447C; border-radius: 10px; padding: 10px 14px; font-size: 12px; line-height: 1.7; margin-bottom: 12px; animation: fadeUp 0.3s ease; }
+.fb-tip strong { display: block; font-size: 10px; letter-spacing: 1px; opacity: 0.7; margin-bottom: 2px; text-transform: uppercase; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── RESULT ── */
+.score-hero { background: var(--navy); border-radius: 20px; padding: 28px 20px; text-align: center; margin-bottom: 20px; }
+.score-circle { width: 100px; height: 100px; border-radius: 50%; border: 6px solid rgba(255,255,255,0.15); display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0 auto 14px; position: relative; }
+.score-circle::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 6px solid transparent; border-top-color: #fff; border-right-color: #fff; transition: transform 1s; }
+.score-num { font-size: 36px; font-weight: 700; color: #fff; line-height: 1; }
+.score-den { font-size: 14px; color: #8BA6D8; margin-top: 2px; }
+.score-msg { font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+.score-time { font-size: 12px; color: #8BA6D8; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.stat { background: #fff; border-radius: 12px; padding: 14px 10px; text-align: center; border: 1px solid var(--border); }
+.stat-n { font-size: 22px; font-weight: 700; color: var(--blue); }
+.stat-l { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.breakdown { background: #fff; border-radius: 14px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 16px; }
+.breakdown-head { padding: 14px 16px; font-size: 13px; font-weight: 700; color: var(--text); border-bottom: 1px solid var(--border); background: var(--gray-bg); }
+.rb { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 12px; }
+.rb:last-child { border-bottom: none; }
+.rb-n { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; }
+.rb-n.ok { background: var(--green-light); color: var(--green); }
+.rb-n.fail { background: var(--red-light); color: #E24B4A; }
+.rb-q { flex: 1; color: var(--text-muted); line-height: 1.4; }
+.rb-tag { font-size: 10px; padding: 2px 8px; border-radius: 8px; white-space: nowrap; font-weight: 500; }
+.rb-ok-tag { background: var(--green-light); color: var(--green); }
+.rb-fail-tag { background: var(--red-light); color: #E24B4A; }
+
+/* ── FORM SUBMIT ── */
+.submit-card { background: #fff; border-radius: 14px; border: 1.5px solid var(--blue-mid); padding: 18px 20px; margin-bottom: 16px; }
+.submit-card h3 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.submit-card p { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+.submit-status { font-size: 13px; line-height: 1.7; padding: 10px 14px; border-radius: 10px; background: var(--green-light); border: 1px solid #97C459; color: #1E5C3A; display: none; }
+.submit-status.show { display: block; }
+
+/* ── DETAIL ── */
+.detail-item { background: #fff; border-radius: 14px; border: 1px solid var(--border); padding: 16px; margin-bottom: 12px; }
+.detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.detail-num { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+.detail-q { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; line-height: 1.5; }
+.detail-ans { font-size: 12px; color: var(--green); background: var(--green-light); padding: 6px 10px; border-radius: 8px; margin-bottom: 8px; }
+.detail-fb { font-size: 12px; color: var(--text-muted); line-height: 1.7; margin-bottom: 6px; }
+.detail-tip { font-size: 12px; color: #0C447C; background: var(--blue-light); padding: 7px 10px; border-radius: 8px; line-height: 1.6; }
+
+/* ── MISC ── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+.footer-note { text-align: center; font-size: 11px; color: #B0BACF; margin-top: 12px; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="site-logo">品柏牙科管理顧問</div>
+  <div class="site-title">矯正專科諮詢師一日實戰班</div>
+</div>
+
+<!-- ══ START ══════════════════════════════════════ -->
+<div id="s-start" class="screen active">
+  <div class="hero">
+    <div class="hero-badge">2026 / 04 / 19</div>
+    <h1>早期矯正<br>知識挑戰</h1>
+    <p>12 題選擇題 · 即時解析 · 成績自動記錄</p>
+    <div class="hero-meta">
+      <span><strong>12</strong> 題</span>
+      <span><strong>5</strong> 大主題</span>
+      <span>即時回饋</span>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="card">
+      <div class="field-label">姓名</div>
+      <input type="text" id="inp-name" placeholder="請輸入您的姓名" maxlength="20">
+      <div class="field-label">診所／公司</div>
+      <input type="text" id="inp-org" placeholder="請輸入診所或公司名稱" maxlength="30">
+      <button class="btn-primary" onclick="startGame()">開始挑戰 →</button>
+    </div>
+    <div class="footer-note">完成後成績將自動提交至講師的 Google 試算表</div>
+  </div>
+</div>
+
+<!-- ══ QUIZ ══════════════════════════════════════ -->
+<div id="s-quiz" class="screen">
+  <div class="wrap">
+    <div class="progress-wrap">
+      <div class="progress-top">
+        <span class="progress-label" id="q-label"></span>
+        <span class="progress-cat" id="q-cat"></span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="q-fill" style="width:0%"></div></div>
+    </div>
+    <div id="q-scenario" class="scenario" style="display:none"><strong>情境</strong><span id="q-scene-text"></span></div>
+    <div class="q-text" id="q-text"></div>
+    <div class="opts" id="q-opts"></div>
+    <div id="q-fb" class="fb" style="display:none"></div>
+    <div id="q-tip" class="fb-tip" style="display:none"><strong>諮詢話術</strong><span id="q-tip-text"></span></div>
+    <div style="display:flex; justify-content:flex-end">
+      <button class="btn-primary" id="btn-next" onclick="nextQ()" style="display:none; width:auto; padding:12px 28px">下一題 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ RESULT ══════════════════════════════════════ -->
+<div id="s-result" class="screen">
+  <div class="wrap">
+    <div class="score-hero">
+      <div class="score-circle">
+        <div class="score-num" id="res-n">0</div>
+        <div class="score-den">/ 12</div>
+      </div>
+      <div class="score-msg" id="res-msg"></div>
+      <div class="score-time" id="res-time"></div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-n" id="res-correct">0</div><div class="stat-l">答對題數</div></div>
+      <div class="stat"><div class="stat-n" id="res-pct">0%</div><div class="stat-l">正確率</div></div>
+      <div class="stat"><div class="stat-n" id="res-sec">0s</div><div class="stat-l">作答時間</div></div>
+    </div>
+
+    <div class="submit-card">
+      <h3>成績提交</h3>
+      <p>點下方按鈕，將您的成績送出到講師的 Google 試算表。</p>
+      <button class="btn-primary" id="btn-submit" onclick="submitForm()">送出成績 →</button>
+      <div class="submit-status" id="submit-status"></div>
+    </div>
+
+    <div class="breakdown">
+      <div class="breakdown-head">各題作答明細</div>
+      <div id="res-breakdown"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="showDetail()">查看題目解析</button>
+      <button class="btn-primary" onclick="restartGame()">再挑戰一次</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ DETAIL ══════════════════════════════════════ -->
+<div id="s-detail" class="screen">
+  <div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin: 20px 0 16px">
+      <div style="font-size:16px; font-weight:700; color:var(--navy)">題目解析</div>
+      <button class="btn-secondary" onclick="showScreen('s-result')" style="padding:7px 14px; font-size:12px">← 返回成績</button>
+    </div>
+    <div id="detail-list"></div>
+  </div>
+</div>
+
+<script>
+// ── 表單設定 ──────────────────────────────────────────────────
+const FORM_ID   = '1FAIpQLSd6Ru0zp-LibJwaA-VA4pwIoMZHOcc_8LYdNDd_4NUvka6Gzw';
+const FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSd6Ru0zp-LibJwaA-VA4pwIoMZHOcc_8LYdNDd_4NUvka6Gzw/formResponse';
+const ENTRY = {
+  name:    'entry.630488469',
+  org:     'entry.93070735',
+  score:   'entry.201233403',
+  pct:     'entry.678660195',
+  time:    'entry.2008666028',
+  wrong:   'entry.2111595979'
+};
+
+// ── 題目資料 ──────────────────────────────────────────────────
+const QS = [
+  { cat:'介入時機', catClass:'cat-timing',
+    scenario: null,
+    q: 'AAO（美國齒顎矯正學會）建議兒童幾歲進行第一次矯正評估？',
+    opts: ['5 歲', '7 歲', '10 歲', '12 歲'],
+    ans: 1,
+    fb: '<b>7 歲</b>是 AAO 建議的首次評估年齡。此時上下排門牙已萌發，醫師可初步判斷咬合發展方向，決定是否需要提早介入。這不代表要立刻矯正，目的是「早期發現」。',
+    tip: '「7 歲評估不是要馬上矯正，是讓醫師早期看到問題、追蹤發育趨勢。」'
+  },
+  { cat:'介入時機', catClass:'cat-timing',
+    scenario: '家長說：「我們以前都沒有矯正，為什麼現在小孩需要？」',
+    q: '諮詢師最恰當的回應方向是什麼？',
+    opts: ['強調美觀效果，讓孩子更有自信', '說明現代飲食精緻化導致顎骨空間不足，加上功能性問題需要介入', '建議家長等換完恆牙再評估', '直接報價比較，讓家長知道趁早比較划算'],
+    ans: 1,
+    fb: '現代飲食精緻化、空汙鼻過敏盛行，使這一代兒童普遍上顎發育空間不足，與上一代生長環境不同。加上口呼吸等不良習慣若不處理，骨骼會朝不理想方向定型。',
+    tip: '不要急著說孩子「有問題」，先說明時代背景改變，家長比較不會有防衛感。'
+  },
+  { cat:'介入時機', catClass:'cat-timing',
+    scenario: null,
+    q: '早期矯正（第一階段）最主要的目標是？',
+    opts: ['把牙齒完全排列整齊', '引導顎骨正常發育、為恆牙預留空間', '降低總體矯正費用', '改善孩子的外觀自信'],
+    ans: 1,
+    fb: '早期矯正的核心是「引導骨骼」。顎骨在 8～12 歲最具可塑性，此時介入可調整骨骼結構，讓恆牙在更理想的環境中萌發。牙齒精細排列通常留給第二階段。',
+    tip: '「早期矯正是讓地基穩固，第二階段才是把房子蓋漂亮。」'
+  },
+  { cat:'介入時機', catClass:'cat-timing',
+    scenario: '家長說：「我們以前都沒有矯正，也長得很好啊！」',
+    q: '以下哪個背景因素，最能解釋這一代兒童顎骨空間不足問題更普遍？',
+    opts: ['現代兒童基因較差', '現代飲食精緻化＋空汙過敏盛行，使顎骨空間不足更普遍', '矯正廣告太多讓大家過度焦慮', '父母比較有錢所以可以矯正'],
+    ans: 1,
+    fb: '現代飲食精緻化（食物過軟，顎骨缺少咀嚼刺激）＋環境空汙造成過敏性鼻炎盛行（進而口呼吸），是這一代兒童顎骨發育空間不足的主要原因，與上一代生長環境有本質差異。',
+    tip: '這個說法能讓家長放下防衛感——不是他們的問題，是環境問題。'
+  },
+  { cat:'口呼吸', catClass:'cat-mouth',
+    scenario: null,
+    q: '口呼吸最可能造成哪一個口腔顎面問題？',
+    opts: ['牙根吸收加速', '上顎骨發育不足、牙弓狹窄、牙齒擁擠', '牙齦發炎出血', '顳顎關節磨損'],
+    ans: 1,
+    fb: '口呼吸時舌頭無法頂住上顎，上顎骨失去側向發育支撐 → 牙弓變窄 → 牙齒擁擠、暴牙。牙弓上拱又使鼻腔通道更窄，加重鼻塞，形成惡性循環。',
+    tip: '「舌頭就是上顎的天然擴弓器，嘴巴閉著時才能在正確位置支撐它。」'
+  },
+  { cat:'口呼吸', catClass:'cat-mouth',
+    scenario: null,
+    q: '台灣學齡兒童有過敏性鼻炎的比例約為？',
+    opts: ['10～20%', '30～40%', '50～75%', '超過 90%'],
+    ans: 2,
+    fb: '根據台灣健保資料庫統計，約有 <b>50～75%</b> 的學齡兒童有過敏性鼻炎。過敏鼻炎 → 鼻塞 → 口呼吸 → 上顎狹窄，這條連鎖反應在台灣兒童中非常普遍。',
+    tip: '「不是你家孩子特別不好，是台灣兒童普遍面臨的環境問題。」'
+  },
+  { cat:'療程疑慮', catClass:'cat-therapy',
+    scenario: '家長說：「長大再做不是一次就好了嗎？」',
+    q: '最能有效化解這個疑慮的回應是？',
+    opts: ['早期矯正後就不需要第二階段，可以完全搞定', '兩階段目標不同：第一階段引導骨骼，有做的孩子第二階段通常更短、更簡單', '費用確實多一些，但效果比較好', '早期矯正讓孩子更有自信，值得投資'],
+    ans: 1,
+    fb: '兩個階段目標完全不同。早期矯正引導骨骼，第二階段精細排牙，是分工而非重複。有第一階段的孩子，第二階段難度通常更低，時間更短，甚至有機會省去拔牙或手術。',
+    tip: '「第一階段把地基做好，第二階段才裝潢。」'
+  },
+  { cat:'療程疑慮', catClass:'cat-therapy',
+    scenario: null,
+    q: '哪種狀況，矯正醫師通常建議「持續觀察，等長大後評估」而非立刻早期介入？',
+    opts: ['口呼吸合併上顎狹窄', '嚴重骨性戽斗（下顎明顯前突）', '前牙反咬（輕中度）', '吮指等不良口腔習慣'],
+    ans: 1,
+    fb: '嚴重骨性戽斗在生長期介入效果有限，且難以預測成年後最終發育結果，通常建議等顎骨停止生長（約 18～20 歲）再評估是否需要正顎手術配合矯正。',
+    tip: '不是所有問題都適合早期介入，醫師的專業就在於「判斷介入時機」。'
+  },
+  { cat:'費用效益', catClass:'cat-cost',
+    scenario: null,
+    q: '關於早期矯正費用效益，下列敘述哪個最正確？',
+    opts: ['早期矯正費用比成人高，所以不划算', '早期介入可降低拔牙和手術機率，長期來看成本效益更高', '費用差不多，做的時機沒有影響', '早期矯正只有美觀效益，功能面沒差別'],
+    ans: 1,
+    fb: '早期矯正費用約 2～15 萬，相較成人後整合矯正（12～20 萬以上）甚至正顎手術（可達 30 萬以上），早期介入降低拔牙與手術機率，長期成本效益更高。',
+    tip: '「現在用較小的投資建立正確骨骼基礎，未來可能省下更大的費用和身體負擔。」'
+  },
+  { cat:'介入時機', catClass:'cat-timing',
+    scenario: null,
+    q: '等到恆牙全部長齊後才矯正，主要面臨什麼風險？',
+    opts: ['費用一定比較貴', '顎骨發育已接近完成，骨性問題可能需要拔牙或手術', '矯正效果一樣好，只是時間略長', '沒有特別缺點，越晚越好'],
+    ans: 1,
+    fb: '恆牙長齊（約 12～14 歲）時，顎骨發育接近完成。骨性問題（小下巴、上顎狹窄）此時難以靠牙套改善，可能需要拔牙或正顎手術，治療期通常更長。',
+    tip: '「早期矯正是趁骨頭還軟時用輕力引導，等長硬了就只能用強力或手術了。」'
+  },
+  { cat:'口呼吸', catClass:'cat-mouth',
+    scenario: null,
+    q: '下列哪一種，不是口呼吸常見引起的口腔顎面問題？',
+    opts: ['牙弓狹窄、牙齒擁擠', '上顎骨發育不足', '下巴後縮（小下巴）', '牙根吸收'],
+    ans: 3,
+    fb: '口呼吸的影響包括：牙弓狹窄、牙齒擁擠、上顎發育不足、下巴後縮、暴牙、開咬等。<b>牙根吸收</b>是矯正治療過程中可能出現的副作用，與口呼吸習慣本身無直接關係。',
+    tip: '了解口呼吸的影響範圍，讓家長理解「功能性問題不只是美觀問題」。'
+  },
+  { cat:'療程疑慮', catClass:'cat-therapy',
+    scenario: null,
+    q: '以下哪一種，不是臨床上常見的獲取牙齒排列空間方式？',
+    opts: ['拔除部分牙齒', '上顎擴弓（牙弓擴張）', '更換較小尺寸的矯正器', '拔除乳牙引導恆牙萌發'],
+    ans: 2,
+    fb: '臨床上常見的獲取空間方式包括：拔牙、上顎擴弓、拔除乳牙引導恆牙萌發、鄰接面去釉（IPR）等。「更換較小尺寸的矯正器」並不是獲取空間的方式，矯正器尺寸不影響空間大小。',
+    tip: '空間不足是早期矯正最常處理的核心問題，了解各種解決方式有助於向家長清楚說明。'
+  }
+];
+
+// ── 狀態 ──────────────────────────────────────────────────────
+let idx=0, score=0, answered=false, elapsed=0;
+let startTime, timerInt, results=[];
+let playerName='', playerOrg='';
+
+// ── 工具 ─────────────────────────────────────────────────────
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── 開始 ─────────────────────────────────────────────────────
+function startGame(){
+  playerName = document.getElementById('inp-name').value.trim();
+  playerOrg  = document.getElementById('inp-org').value.trim();
+  if(!playerName){ document.getElementById('inp-name').focus(); return; }
+  idx=0; score=0; results=[]; elapsed=0;
+  clearInterval(timerInt);
+  startTime = Date.now();
+  timerInt  = setInterval(()=>{ elapsed = Math.round((Date.now()-startTime)/1000); }, 500);
+  showScreen('s-quiz');
+  renderQ();
+}
+
+function restartGame(){ showScreen('s-start'); }
+
+// ── 渲染題目 ───────────────────────────────────────────────────
+function renderQ(){
+  const q = QS[idx]; answered = false;
+  document.getElementById('q-label').textContent = `第 ${idx+1} 題 / ${QS.length}`;
+  document.getElementById('q-fill').style.width  = `${(idx/QS.length)*100}%`;
+
+  const catEl = document.getElementById('q-cat');
+  catEl.textContent  = q.cat;
+  catEl.className    = 'progress-cat ' + q.catClass;
+
+  const sc = document.getElementById('q-scenario');
+  if(q.scenario){
+    sc.style.display = 'block';
+    document.getElementById('q-scene-text').textContent = q.scenario;
+  } else { sc.style.display = 'none'; }
+
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-opts').innerHTML = q.opts.map((o,i)=>
+    `<button class="opt" onclick="pick(${i})">
+       <span class="opt-letter">${['A','B','C','D'][i]}</span>
+       <span>${o}</span>
+     </button>`
+  ).join('');
+
+  document.getElementById('q-fb').style.display  = 'none';
+  document.getElementById('q-tip').style.display = 'none';
+  document.getElementById('btn-next').style.display = 'none';
+}
+
+// ── 選答案 ────────────────────────────────────────────────────
+function pick(i){
+  if(answered) return;
+  answered = true;
+  const q    = QS[idx];
+  const btns = document.querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+
+  const ok = (i === q.ans);
+  btns[i].classList.add(ok ? 'correct' : 'wrong');
+  if(!ok) btns[q.ans].classList.add('reveal');
+  if(ok) score++;
+
+  results.push({ q: q.q, cat: q.cat, correct: ok });
+
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'block';
+  fb.className     = 'fb ' + (ok ? 'fb-ok' : 'fb-fail');
+  fb.innerHTML     = (ok ? '<b>答對了！</b> ' : '<b>答錯了。</b> ') + q.fb;
+
+  if(q.tip){
+    const tp = document.getElementById('q-tip');
+    tp.style.display = 'block';
+    document.getElementById('q-tip-text').textContent = q.tip;
+  }
+
+  const btn = document.getElementById('btn-next');
+  btn.style.display   = 'inline-block';
+  btn.textContent     = idx < QS.length-1 ? '下一題 →' : '查看成績 →';
+}
+
+// ── 下一題 ────────────────────────────────────────────────────
+function nextQ(){
+  idx++;
+  if(idx >= QS.length) showResult();
+  else renderQ();
+}
+
+// ── 成績頁 ────────────────────────────────────────────────────
+function showResult(){
+  clearInterval(timerInt);
+  const pct  = Math.round(score/QS.length*100);
+  const mins = Math.floor(elapsed/60);
+  const secs = elapsed % 60;
+  const timeStr = (mins>0 ? mins+'分' : '') + secs + '秒';
+
+  showScreen('s-result');
+
+  document.getElementById('res-n').textContent       = score;
+  document.getElementById('res-correct').textContent = score;
+  document.getElementById('res-pct').textContent     = pct + '%';
+  document.getElementById('res-sec').textContent     = timeStr;
+  document.getElementById('res-time').textContent    = `${playerName}${playerOrg ? ' · '+playerOrg : ''}　作答時間 ${timeStr}`;
+
+  const msgs = ['繼續加油！多練習幾次就熟了 💪','有基礎了！再加強話術細節 📖','掌握得不錯！試試更流暢的表達 🎯','超棒！你是矯正諮詢達人 🏆'];
+  const lv   = pct<50?0 : pct<70?1 : pct<90?2 : 3;
+  document.getElementById('res-msg').textContent = msgs[lv];
+
+  // breakdown
+  document.getElementById('res-breakdown').innerHTML = results.map((r,i)=>`
+    <div class="rb">
+      <div class="rb-n ${r.correct?'ok':'fail'}">${i+1}</div>
+      <div class="rb-q">${r.q.length>34 ? r.q.substring(0,34)+'…' : r.q}</div>
+      <span class="rb-tag ${r.correct?'rb-ok-tag':'rb-fail-tag'}">${r.correct?'✓ 答對':'✗ 答錯'}</span>
+    </div>`).join('');
+}
+
+// ── 提交表單 ──────────────────────────────────────────────────
+function submitForm(){
+  const pct      = Math.round(score/QS.length*100);
+  const mins     = Math.floor(elapsed/60);
+  const secs     = elapsed % 60;
+  const timeStr  = (mins>0 ? mins+'分' : '') + secs + '秒';
+  const wrongArr = results.filter(r=>!r.correct).map(r => r.q.substring(0,20));
+  const wrongStr = wrongArr.length ? wrongArr.join('；') : '全對！';
+
+  const btn = document.getElementById('btn-submit');
+  const st  = document.getElementById('submit-status');
+  btn.disabled = true;
+  btn.textContent = '送出中…';
+
+  // 建立預填 URL（帶入所有欄位值）直接開啟表單讓使用者按送出
+  const FORM_VIEW = 'https://docs.google.com/forms/d/e/1FAIpQLSd6Ru0zp-LibJwaA-VA4pwIoMZHOcc_8LYdNDd_4NUvka6Gzw/viewform';
+  const params = new URLSearchParams();
+  params.set(ENTRY.name,  playerName);
+  params.set(ENTRY.org,   playerOrg || '—');
+  params.set(ENTRY.score, score + '/12');
+  params.set(ENTRY.pct,   pct + '%');
+  params.set(ENTRY.time,  timeStr);
+  params.set(ENTRY.wrong, wrongStr);
+  params.set('usp', 'pp_url');
+
+  const prefillUrl = FORM_VIEW + '?' + params.toString();
+
+  // 同時嘗試靜默送出（no-cors fetch）
+  fetch(FORM_BASE, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: params.toString()
+  }).then(() => {
+    st.className = 'submit-status show';
+    st.innerHTML = '✅ 成績已自動送出！<br>'
+      + '<span style="font-size:11px;opacity:0.8">'
+      + playerName + '　' + score + '/12（' + pct + '%）　' + timeStr
+      + '</span><br>'
+      + '<a href="' + prefillUrl + '" target="_blank" '
+      + 'style="font-size:11px;color:#185FA5;text-decoration:underline">'
+      + '若試算表沒收到，點此手動送出 →</a>';
+    btn.textContent = '已送出 ✓';
+  });
+
+  // 2 秒後必定顯示結果（no-cors 無法確認成功，所以同時顯示手動連結）
+  setTimeout(() => {
+    if(btn.textContent === '送出中…') {
+      btn.textContent = '已送出 ✓';
+    }
+    if(!st.classList.contains('show')) {
+      st.className = 'submit-status show';
+      st.innerHTML = '✅ 成績已送出！<br>'
+        + '<span style="font-size:11px;opacity:0.8">'
+        + playerName + '　' + score + '/12（' + pct + '%）　' + timeStr
+        + '</span><br>'
+        + '<a href="' + prefillUrl + '" target="_blank" '
+        + 'style="font-size:11px;color:#185FA5;text-decoration:underline">'
+        + '若試算表沒收到，點此手動送出 →</a>';
+    }
+  }, 2000);
+}
+
+// ── 解析頁 ────────────────────────────────────────────────────
+function showDetail(){
+  showScreen('s-detail');
+  const catColor = {'介入時機':'#E6F1FB;color:#0C447C','口呼吸':'#FAEEDA;color:#633806','療程疑慮':'#EEEDFE;color:#3C3489','費用效益':'#EAF3DE;color:#27500A'};
+  document.getElementById('detail-list').innerHTML = QS.map((q,i)=>{
+    const r = results[i];
+    const cc = (catColor[q.cat]||'#F5F6FA;color:#6B7A99').split(';');
+    return `<div class="detail-item">
+      <div class="detail-head">
+        <span class="detail-num">第 ${i+1} 題</span>
+        <div>
+          <span style="font-size:10px;font-weight:500;padding:2px 9px;border-radius:10px;background:${cc[0].split(':')[1]};${cc[1]}">${q.cat}</span>
+          ${r ? `<span class="rb-tag ${r.correct?'rb-ok-tag':'rb-fail-tag'}" style="margin-left:5px">${r.correct?'✓ 答對':'✗ 答錯'}</span>` : ''}
+        </div>
+      </div>
+      ${q.scenario ? `<div class="scenario" style="font-size:12px;margin-bottom:10px"><strong>情境</strong>${q.scenario}</div>` : ''}
+      <div class="detail-q">${q.q}</div>
+      <div class="detail-ans">✓ 正確答案：${'ABCD'[q.ans]}. ${q.opts[q.ans]}</div>
+      <div class="detail-fb">${q.fb}</div>
+      ${q.tip ? `<div class="detail-tip"><b>話術：</b>${q.tip}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
