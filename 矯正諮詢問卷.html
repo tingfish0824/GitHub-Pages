@@ -241,9 +241,12 @@ input[type=range] { width: 100%; accent-color: var(--blue); height: 4px; }
         <input type="email" id="email" placeholder="（選填）可用於接收資料">
       </div>
 
-      <div class="field-group">
-        <div class="field-label">預約醫師 / 診所</div>
-        <input type="text" id="clinic" placeholder="（選填）">
+      <div class="field-group" id="fg-doctor">
+        <div class="field-label">選擇諮詢醫師 <span class="req">*</span></div>
+        <div class="options-list" id="doctorSelect">
+          <!-- 由 JS 依 DOCTORS 設定動態產生 -->
+        </div>
+        <div class="error-msg">請選擇諮詢醫師</div>
       </div>
     </div>
 
@@ -648,19 +651,20 @@ input[type=range] { width: 100%; accent-color: var(--blue); height: 4px; }
           method="POST"
           style="display:none">
       <!-- FormSubmit 設定 -->
-      <input type="hidden" name="_subject" value="【矯正諮詢問卷】新患者諮詢申請">
+      <input type="hidden" name="_subject" id="f-subject" value="【矯正諮詢問卷】新患者諮詢申請">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_next" value="">
+      <input type="hidden" name="_cc" id="f-cc">
 
       <!-- 問卷資料（由 JS 填入） -->
+      <input type="hidden" name="00_諮詢醫師" id="f-doctor">
       <input type="hidden" name="01_姓名" id="f-name">
       <input type="hidden" name="02_性別" id="f-gender">
       <input type="hidden" name="03_年齡" id="f-age">
       <input type="hidden" name="04_出生年月日" id="f-dob">
       <input type="hidden" name="05_電話" id="f-phone">
       <input type="hidden" name="06_Email" id="f-email">
-      <input type="hidden" name="07_診所醫師" id="f-clinic">
       <input type="hidden" name="08_主要困擾" id="f-concerns">
       <input type="hidden" name="09_矯正動機" id="f-motivations">
       <input type="hidden" name="10_困擾描述" id="f-chiefComplaint">
@@ -707,10 +711,19 @@ input[type=range] { width: 100%; accent-color: var(--blue); height: 4px; }
 
 <script>
 /* ═══════════════════════════════════════
-   CONFIG — 在此設定醫師 Email
+   CONFIG — 在此新增 / 修改醫師名單
 ═══════════════════════════════════════ */
-const DOCTOR_EMAIL = 'DOCTOR_EMAIL_HERE'; // ← 請替換為實際醫師 Email
-const CLINIC_NAME  = '品柏牙科管理顧問';
+const DOCTORS = [
+  { name: '王醫師',  email: 'dr.wang@clinic.com'  },
+  { name: '李醫師',  email: 'dr.li@clinic.com'    },
+  { name: '張醫師',  email: 'dr.chang@clinic.com' },
+  // 依實際情況增減，格式：{ name: '姓名', email: '信箱' }
+];
+
+// 副本給診所協調人員（留空則不副本）
+const CC_EMAIL = '';
+
+const CLINIC_NAME = '品柏牙科管理顧問';
 
 /* ═══════════════════════════════════════
    STEPS
@@ -794,11 +807,12 @@ function validateStep(step) {
   let ok = true;
 
   if (step === 1) {
-    clearErrors(['name','gender','age','phone']);
+    clearErrors(['name','gender','age','phone','doctor']);
     if (!document.getElementById('name').value.trim()) { showError('name'); ok = false; }
     if (!document.getElementById('gender').value) { showError('gender'); ok = false; }
     if (!document.getElementById('age').value.trim()) { showError('age'); ok = false; }
     if (!document.getElementById('phone').value.trim()) { showError('phone'); ok = false; }
+    if (!document.querySelector('#doctorSelect .opt-item.selected')) { showError('doctor'); ok = false; }
   }
 
   if (step === 2) {
@@ -849,12 +863,12 @@ function buildReview() {
     {
       title: '基本資料',
       rows: [
+        ['諮詢醫師', data.doctor],
         ['姓名', data.name],
         ['性別', data.gender],
         ['年齡', data.age],
         ['電話', data.phone],
         ['Email', data.email],
-        ['診所 / 醫師', data.clinic],
       ]
     },
     {
@@ -906,13 +920,13 @@ function buildReview() {
 ═══════════════════════════════════════ */
 function collectData() {
   return {
+    doctor:             getRadio('doctorSelect'),
     name:               val('name'),
     gender:             val('gender'),
     age:                val('age'),
     dob:                val('dob'),
     phone:              val('phone'),
     email:              val('email'),
-    clinic:             val('clinic'),
     concerns:           getChecked('concerns'),
     motivations:        getChecked('motivations'),
     chiefComplaint:     val('chiefComplaint'),
@@ -936,14 +950,20 @@ function collectData() {
 function submitForm() {
   const data = collectData();
 
+  // 找到對應醫師的 Email
+  const selectedDoctor = DOCTORS.find(d => d.name === data.doctor);
+  if (!selectedDoctor) { alert('請先選擇諮詢醫師'); return; }
+
   // 填入隱藏表單
+  document.getElementById('f-subject').value          = `【矯正諮詢問卷】${data.name} → ${data.doctor}`;
+  document.getElementById('f-doctor').value           = data.doctor;
   document.getElementById('f-name').value             = data.name;
   document.getElementById('f-gender').value           = data.gender;
   document.getElementById('f-age').value              = data.age;
   document.getElementById('f-dob').value              = data.dob;
   document.getElementById('f-phone').value            = data.phone;
   document.getElementById('f-email').value            = data.email;
-  document.getElementById('f-clinic').value           = data.clinic;
+  if (CC_EMAIL) document.getElementById('f-cc').value = CC_EMAIL;
   document.getElementById('f-concerns').value         = data.concerns;
   document.getElementById('f-motivations').value      = data.motivations;
   document.getElementById('f-chiefComplaint').value   = data.chiefComplaint;
@@ -962,7 +982,7 @@ function submitForm() {
   // 設定回調頁面（同頁面加參數）
   const successUrl = window.location.href.split('?')[0] + '?submitted=1';
   document.getElementById('submitForm').querySelector('[name="_next"]').value = successUrl;
-  document.getElementById('submitForm').action = 'https://formsubmit.co/' + DOCTOR_EMAIL;
+  document.getElementById('submitForm').action = 'https://formsubmit.co/' + selectedDoctor.email;
 
   // 按鈕 loading 狀態
   const btn = document.getElementById('submitBtn');
@@ -976,6 +996,16 @@ function submitForm() {
    INIT
 ═══════════════════════════════════════ */
 (function init() {
+  // 動態產生醫師選項
+  const doctorList = document.getElementById('doctorSelect');
+  doctorList.innerHTML = DOCTORS.map(d => `
+    <label class="opt-item" onclick="toggleRadio(this, 'doctorSelect')">
+      <input type="radio" name="doctorSelect" value="${d.name}">
+      <span class="opt-box opt-radio"></span>
+      <span class="opt-text">${d.name}</span>
+    </label>
+  `).join('');
+
   // 如果是 FormSubmit 成功回調
   if (window.location.search.includes('submitted=1')) {
     document.getElementById('progressWrap').style.display = 'none';
